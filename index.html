@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quarterly Earnings – Interactive RevealJS Deck</title>
+
+    <!-- Reveal core + theme -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css"
+      id="theme"
+    />
+
+    <!-- Code highlighting theme -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css"
+    />
+
+    <style>
+      /* Simple custom styling */
+      .reveal h1,
+      .reveal h2 {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      .kpi {
+        font-size: 1.5rem;
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- SLIDE 1: Title + email + speaker notes -->
+        <section>
+          <h1>Q2 Earnings Report</h1>
+          <h3>Interactive Financial Overview</h3>
+          <p>Prepared by: Technical Consultant</p>
+          <p>Email: <strong>24f2007188@ds.study.iitm.ac.in</strong></p>
+
+          <aside class="notes">
+            Welcome everyone. This deck is built with RevealJS to demonstrate
+            modern, web-based, interactive reporting for our quarterly results.
+          </aside>
+        </section>
+
+        <!-- SLIDE 2: Markdown slide (REQUIRED) -->
+        <section data-markdown>
+          <textarea data-template>
+## Revenue Snapshot (Markdown Slide)
+
+- **Total Revenue:** \$120M  
+- **YoY Growth:** **12%**
+- **Net Income:** \$24M
+- **EPS:** \$1.32  
+
+---
+
+## Business Units
+
+1. Retail Banking  
+2. Corporate Lending  
+3. Investment Services  
+
+*All numbers are illustrative for the demo.*
+          </textarea>
+        </section>
+
+        <!-- SLIDE 3: Fragments / animations -->
+        <section>
+          <h2>Key KPIs (Animated with Fragments)</h2>
+          <ul>
+            <li class="fragment kpi">Return on Equity (ROE): <strong>15.2%</strong></li>
+            <li class="fragment kpi">Cost-to-Income Ratio: <strong>49%</strong></li>
+            <li class="fragment fade-up kpi">
+              Non-Performing Assets (NPA): <strong>2.1%</strong>
+            </li>
+          </ul>
+
+          <aside class="notes">
+            Reveal these KPIs one at a time.  
+            Emphasize that ROE improved, the cost-to-income ratio tightened,
+            and NPA levels remained under control.
+          </aside>
+        </section>
+
+        <!-- SLIDE 4: Code sample with syntax highlighting -->
+        <section>
+          <h2>Risk Engine – Example Code</h2>
+          <pre><code class="language-python" data-line-numbers="1-3|5-9">
+import pandas as pd
+
+def value_at_risk(returns: pd.Series, alpha: float = 0.95):
+    """
+    Simple historical Value at Risk (VaR) estimate.
+    """
+    return returns.quantile(1 - alpha)
+
+# Example usage on a portfolio of daily returns
+portfolio_var = value_at_risk(portfolio_returns, alpha=0.99)
+print(f"Estimated 99% one-day VaR: {portfolio_var:.2f}")
+          </code></pre>
+
+          <aside class="notes">
+            This is a simplified Python snippet for historical VaR.  
+            In production, we combine this with stress testing,
+            liquidity haircuts, and regulatory backtesting.
+          </aside>
+        </section>
+
+        <!-- SLIDE 5: Math / financial formula + fragment -->
+        <section>
+          <h2>Valuation – Discounted Cash Flow</h2>
+          <p>We value project cash flows using Net Present Value (NPV):</p>
+
+          <p>
+            \[
+              \text{NPV} = \sum_{t=1}^{T} \frac{CF_t}{(1 + r)^t}
+            \]
+          </p>
+
+          <p class="fragment">
+            For this quarter's growth initiatives,
+            \(\text{NPV} = \$18.4\text{M}\) at a discount rate of \(r = 8\%\).
+          </p>
+
+          <aside class="notes">
+            Explain that positive NPV indicates the pipeline
+            is expected to add shareholder value at the chosen discount rate.
+          </aside>
+        </section>
+
+        <!-- SLIDE 6: Simple “next steps” with notes -->
+        <section>
+          <h2>Next Steps</h2>
+          <ul>
+            <li class="fragment">Deep dive by business unit</li>
+            <li class="fragment">Scenario analysis for H2</li>
+            <li class="fragment">Refinement of risk models</li>
+          </ul>
+
+          <aside class="notes">
+            Close by proposing follow-up sessions:
+            a BU-specific drill-down, a scenario planning workshop,
+            and a technical review of the risk engine.
+          </aside>
+        </section>
+      </div>
+    </div>
+
+    <!-- Reveal core + plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/notes/notes.js"></script>
+
+    <script>
+      Reveal.initialize({
+        hash: true,
+        width: 1280,
+        height: 720,
+        margin: 0.04,
+        controls: true,
+        progress: true,
+        history: true,
+        transition: "slide",
+        plugins: [RevealMarkdown, RevealHighlight, RevealMath, RevealNotes],
+      });
+    </script>
+  </body>
+</html>
